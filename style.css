@@ -1,0 +1,82 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Cairo", sans-serif;
+}
+
+.page {
+    height: 100vh;
+    position: relative;
+}
+
+.page::before {
+    content: "";
+    position: fixed;
+    width: 300%;
+    height: 100%;
+    background-color: #0075ff;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) skew(0, -10deg);
+    border-radius: 50%;
+    z-index: -1;
+    animation: waving 10s ease-in-out infinite alternate;
+}
+
+.card {
+    width: 90%;
+    max-width: 300px;
+    padding: 20px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ddd inset;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.card img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.card h2 {
+    color: black;
+}
+
+.card p {
+    color: black;
+}
+
+@keyframes waving {
+    from {
+        transform: translateX(50%) skew(0, -10deg);
+    }
+    to {
+        transform: translateX(-30%) skew(10deg, 0);
+    }
+}
+
+/* شاشات الموبايل الصغيرة */
+@media (max-width: 480px) {
+    .card {
+        padding: 15px;
+        font-size: 14px;
+    }
+    .card img {
+        border-radius: 8px;
+    }
+}
+
+/* شاشات التابلت */
+@media (max-width: 768px) {
+    .card {
+        max-width: 250px;
+    }
+}
